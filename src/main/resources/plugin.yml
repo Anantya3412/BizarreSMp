@@ -1,0 +1,35 @@
+name: BizarreSMP
+version: '1.21.11'
+main: dev.bizarre.bizarresmp.BizarreSMP
+api-version: '1.21'
+description: Armor trims grant superpowers with a durability system.
+authors: [ ]
+softdepend: [LibsDisguises, BetterModel, WorldGuard]
+
+commands:
+  bizarretrim:
+    description: Admin commands for BizarreSMP trim system.
+    usage: /bizarretrim <reload|inspect>
+    permission: bizarresmp.admin
+    aliases: [ bsmp ]
+  cooldown:
+    description: Reset all ability cooldowns for a player.
+    usage: /cooldown reset [player]
+    permission: bizarresmp.admin
+  ability1:
+
+  trust:
+    description: Trust a player so your abilities don't affect them.
+    usage: /trust <player>
+  untrust:
+    description: Stop trusting a player so your abilities affect them again.
+    usage: /untrust <player>
+  bizarregui:
+    description: Open the trim selection GUI.
+    usage: /bizarregui
+    permission: bizarresmp.admin
+
+permissions:
+  bizarresmp.admin:
+    description: Access to BizarreSMP admin commands.
+    default: op

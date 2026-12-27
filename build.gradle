@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.bizarre'
+version = '1.1.2-ability-cooldowns'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://maven.enginehub.org/repo/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly files('libs/BizarreSMP-patched-original.jar')
+    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.17'
+}
+
+// This is an overlay build: it keeps the original plugin's compiled classes,
+// replacing AbilityListener.class, FlowTrim.class, FlowTrim$1.class, and config.yml with the patched versions.
+tasks.named('jar') {
+    archiveBaseName = 'BizarreSMP-Configurable'
+    archiveVersion = '1.1.2-ability-cooldowns'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from({ zipTree('libs/BizarreSMP-patched-original.jar') }) {
+        exclude 'dev/bizarre/bizarresmp/listeners/AbilityListener.class'
+        exclude 'dev/bizarre/bizarresmp/abilities/FlowTrim$1.class'
+        exclude 'dev/bizarre/bizarresmp/abilities/FlowTrim.class'
+        exclude 'config.yml'
+        exclude 'plugin.yml'
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/maven/**'
+    }
+    from(sourceSets.main.output)
+}
